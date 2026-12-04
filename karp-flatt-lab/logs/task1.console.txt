@@ -1,0 +1,31 @@
+[task1] serial_full_N          rep=1 p=1 Tp=  796.36s T1=  796.36s S=1.000 E=1.000 e=   -    sha=28a6974f7538
+[task1] N = 3215838 items (T1 window), sweeps use N/4 = 803959
+[task1] serial                 rep=1 p=1 Tp=  197.38s T1=  197.38s S=1.000 E=1.000 e=   -    sha=0c8d5fd8d2db
+[task1] threads                rep=1 p=2 Tp=  194.95s T1=  197.38s S=1.012 E=0.506 e=+0.9754 sha=0c8d5fd8d2db
+[task1] threads                rep=1 p=4 Tp=  196.24s T1=  197.38s S=1.006 E=0.251 e=+0.9923 sha=0c8d5fd8d2db
+[task1] threads                rep=1 p=8 Tp=  207.49s T1=  197.38s S=0.951 E=0.119 e=+1.0585 sha=0c8d5fd8d2db
+[task1] processes              rep=1 p=2 Tp=  143.53s T1=  197.38s S=1.375 E=0.688 e=+0.4544 sha=0c8d5fd8d2db
+[task1] processes              rep=1 p=4 Tp=   98.10s T1=  197.38s S=2.012 E=0.503 e=+0.3293 sha=0c8d5fd8d2db
+[task1] processes              rep=1 p=8 Tp=   68.22s T1=  197.38s S=2.893 E=0.362 e=+0.2521 sha=0c8d5fd8d2db
+[task1] serial                 rep=2 p=1 Tp=  228.54s T1=  228.54s S=1.000 E=1.000 e=   -    sha=0c8d5fd8d2db
+[task1] threads                rep=2 p=2 Tp=  198.24s T1=  228.54s S=1.153 E=0.576 e=+0.7349 sha=0c8d5fd8d2db
+[task1] threads                rep=2 p=4 Tp=  197.08s T1=  228.54s S=1.160 E=0.290 e=+0.8165 sha=0c8d5fd8d2db
+[task1] threads                rep=2 p=8 Tp=  195.21s T1=  228.54s S=1.171 E=0.146 e=+0.8334 sha=0c8d5fd8d2db
+[task1] processes              rep=2 p=2 Tp=  101.52s T1=  228.54s S=2.251 E=1.126 e=-0.1116 sha=0c8d5fd8d2db
+[task1] processes              rep=2 p=4 Tp=   57.34s T1=  228.54s S=3.986 E=0.996 e=+0.0012 sha=0c8d5fd8d2db
+[task1] processes              rep=2 p=8 Tp=   40.46s T1=  228.54s S=5.648 E=0.706 e=+0.0595 sha=0c8d5fd8d2db
+[task1] serial                 rep=3 p=1 Tp=  197.25s T1=  197.25s S=1.000 E=1.000 e=   -    sha=0c8d5fd8d2db
+[task1] threads                rep=3 p=2 Tp=  194.25s T1=  197.25s S=1.015 E=0.508 e=+0.9696 sha=0c8d5fd8d2db
+[task1] threads                rep=3 p=4 Tp=  193.96s T1=  197.25s S=1.017 E=0.254 e=+0.9777 sha=0c8d5fd8d2db
+[task1] threads                rep=3 p=8 Tp=  193.40s T1=  197.25s S=1.020 E=0.127 e=+0.9777 sha=0c8d5fd8d2db
+[task1] processes              rep=3 p=2 Tp=  101.72s T1=  197.25s S=1.939 E=0.970 e=+0.0314 sha=0c8d5fd8d2db
+[task1] processes              rep=3 p=4 Tp=   55.12s T1=  197.25s S=3.579 E=0.895 e=+0.0392 sha=0c8d5fd8d2db
+[task1] processes              rep=3 p=8 Tp=   39.31s T1=  197.25s S=5.017 E=0.627 e=+0.0849 sha=0c8d5fd8d2db
+  summary (means over repetitions):
+    processes              p=2 T1=  207.72 Tp=  115.59 S=1.797 E=0.899 e=+0.1129 digests=1
+    processes              p=4 T1=  207.72 Tp=   70.19 S=2.960 E=0.740 e=+0.1172 digests=1
+    processes              p=8 T1=  207.72 Tp=   49.33 S=4.211 E=0.526 e=+0.1286 digests=1
+    serial                 p=1 T1=  207.72 Tp=  207.72 S=1.000 E=1.000 e=- digests=1
+    threads                p=2 T1=  207.72 Tp=  195.81 S=1.061 E=0.530 e=+0.8853 digests=1
+    threads                p=4 T1=  207.72 Tp=  195.76 S=1.061 E=0.265 e=+0.9232 digests=1
+    threads                p=8 T1=  207.72 Tp=  198.70 S=1.045 E=0.131 e=+0.9503 digests=1

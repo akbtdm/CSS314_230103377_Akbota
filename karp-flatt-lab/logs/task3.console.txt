@@ -1,0 +1,23 @@
+[task3] L = 13316073 cells (from Task 2), 500 steps
+[task3] shm_barrier            rep=1 p=1 Tp=  274.47s T1=  274.47s S=1.000 E=1.000 e=   -    sha=d87dc00887d6
+[task3] shm_barrier            rep=1 p=2 Tp=  149.75s T1=  274.47s S=1.833 E=0.916 e=+0.0912 sha=d87dc00887d6
+[task3] shm_barrier            rep=1 p=4 Tp=   87.27s T1=  274.47s S=3.145 E=0.786 e=+0.0906 sha=d87dc00887d6
+[task3] shm_barrier            rep=1 p=8 Tp=   67.50s T1=  274.47s S=4.066 E=0.508 e=+0.1382 sha=d87dc00887d6
+[task3] shm_barrier            rep=2 p=1 Tp=  280.22s T1=  280.22s S=1.000 E=1.000 e=   -    sha=d87dc00887d6
+[task3] shm_barrier            rep=2 p=2 Tp=  146.46s T1=  280.22s S=1.913 E=0.957 e=+0.0453 sha=d87dc00887d6
+[task3] shm_barrier            rep=2 p=4 Tp=   87.00s T1=  280.22s S=3.221 E=0.805 e=+0.0806 sha=d87dc00887d6
+[task3] shm_barrier            rep=2 p=8 Tp=   67.32s T1=  280.22s S=4.163 E=0.520 e=+0.1317 sha=d87dc00887d6
+[task3] shm_barrier            rep=3 p=1 Tp=  277.15s T1=  277.15s S=1.000 E=1.000 e=   -    sha=d87dc00887d6
+[task3] shm_barrier            rep=3 p=2 Tp=  156.77s T1=  277.15s S=1.768 E=0.884 e=+0.1314 sha=d87dc00887d6
+[task3] shm_barrier            rep=3 p=4 Tp=   91.16s T1=  277.15s S=3.040 E=0.760 e=+0.1053 sha=d87dc00887d6
+[task3] shm_barrier            rep=3 p=8 Tp=   71.04s T1=  277.15s S=3.902 E=0.488 e=+0.1501 sha=d87dc00887d6
+  summary (means over repetitions):
+    shm_barrier            p=1 T1=  277.28 Tp=  277.28 S=1.000 E=1.000 e=- digests=1
+    shm_barrier            p=2 T1=  277.28 Tp=  150.99 S=1.836 E=0.918 e=+0.0891 digests=1
+    shm_barrier            p=4 T1=  277.28 Tp=   88.48 S=3.134 E=0.783 e=+0.0921 digests=1
+    shm_barrier            p=8 T1=  277.28 Tp=   68.62 S=4.041 E=0.505 e=+0.1400 digests=1
+  e(p) Task 2 (Pool.map IPC) vs Task 3 (SharedMemory + Barrier):
+    p=1: S2=1.000 S3=1.000 | e2=   -    e3=   -   
+    p=2: S2=1.753 S3=1.836 | e2=+0.1408 e3=+0.0891
+    p=4: S2=3.021 S3=3.134 | e2=+0.1081 e3=+0.0921
+    p=8: S2=4.111 S3=4.041 | e2=+0.1352 e3=+0.1400
