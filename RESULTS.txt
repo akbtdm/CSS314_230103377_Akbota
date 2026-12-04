@@ -1,0 +1,93 @@
+================================================================================================
+KARP-FLATT LAB - verification report
+================================================================================================
+1. Telemetry files
+  [PASS] logs/task1.jsonl exists
+  [PASS] task1: run_start record (host, seed)
+  [PASS] task1: 22 trials carry getpid, worker PIDs, perf_counter_ns, process_time_ns, nvcsw/nivcsw, SHA-256
+  [PASS] logs/task2.jsonl exists
+  [PASS] task2: run_start record (host, seed)
+  [PASS] task2: 12 trials carry getpid, worker PIDs, perf_counter_ns, process_time_ns, nvcsw/nivcsw, SHA-256
+  [PASS] logs/task3.jsonl exists
+  [PASS] task3: run_start record (host, seed)
+  [PASS] task3: 12 trials carry getpid, worker PIDs, perf_counter_ns, process_time_ns, nvcsw/nivcsw, SHA-256
+  [PASS] logs/task4.jsonl exists
+  [PASS] task4: run_start record (host, seed)
+  [PASS] task4: 10 trials carry getpid, worker PIDs, perf_counter_ns, process_time_ns, nvcsw/nivcsw, SHA-256
+  [INFO] host: Apple M4 | 4P+6E | MacBook-Pro-akbota.local | login=akbota (pwd.getpwuid(os.getuid())) | seed=6af348ee36c72f00
+2. Output hashes vs p = 1 baseline
+  [PASS] task1: 21 runs, every multi-worker hash == p=1 hash (0c8d5fd8d2db5d5c)
+  [PASS] task2: 12 runs, every multi-worker hash == p=1 hash (d87dc00887d6da1b)
+  [PASS] task3: 12 runs, every multi-worker hash == p=1 hash (d87dc00887d6da1b)
+  [PASS] task4: 10 runs, every multi-worker hash == p=1 hash (eaac08cc31b4886f)
+  [PASS] task3 SharedMemory grid hash == task2 Pool.map grid hash (bit for bit)
+3. Runtime audit
+  [PASS] total recorded wall-clock over 56 trials = 8634.7 s (143.9 min) >= 7000 s
+  [PASS] records are chronological across task1 -> task4
+  [INFO] telemetry wall-clock span 21531 s (358.9 min)
+  [PASS] task1 calibrated T1(N) = 796.4 s in [720, 900]
+  [INFO] task2 T1 = 292.7, 291.1, 294.4 s (target ~300 s)
+  [INFO] task3 T1 = 274.5, 280.2, 277.1 s
+  [INFO] task4 T1 = 229.5 s (target ~240 s)
+4. Karp-Flatt summary (means over repetitions; S = T1/Tp, E = S/p, e = (p*Tp - T1)/(T1*(p-1)))
+task  variant           p    T1 [s]    Tp [s]    S(p)    E(p)      e(p)  runs
+-----------------------------------------------------------------------------
+task1 serial            1    207.72    207.72   1.000   1.000         -     3
+task1 serial_full_N     1    796.36    796.36   1.000   1.000         -     1
+task1 processes         2    207.72    115.59   1.797   0.899   +0.1129     3
+task1 processes         4    207.72     70.19   2.960   0.740   +0.1172     3
+task1 processes         8    207.72     49.33   4.211   0.526   +0.1286     3
+task1 threads           2    207.72    195.81   1.061   0.530   +0.8853     3
+task1 threads           4    207.72    195.76   1.061   0.265   +0.9232     3
+task1 threads           8    207.72    198.70   1.045   0.131   +0.9503     3
+-----------------------------------------------------------------------------
+task2 pool_map_ipc      1    292.73    292.73   1.000   1.000         -     3
+task2 pool_map_ipc      2    292.73    166.97   1.753   0.877   +0.1408     3
+task2 pool_map_ipc      4    292.73     96.90   3.021   0.755   +0.1081     3
+task2 pool_map_ipc      8    292.73     71.21   4.111   0.514   +0.1352     3
+-----------------------------------------------------------------------------
+task3 shm_barrier       1    277.28    277.28   1.000   1.000         -     3
+task3 shm_barrier       2    277.28    150.99   1.836   0.918   +0.0891     3
+task3 shm_barrier       4    277.28     88.48   3.134   0.783   +0.0921     3
+task3 shm_barrier       8    277.28     68.62   4.041   0.505   +0.1400     3
+-----------------------------------------------------------------------------
+task4 baseline_p1       1    229.54    229.54   1.000   1.000         -     1
+task4 chunks_fine       2    229.54    115.10   1.994   0.997   +0.0029     1
+task4 chunks_fine       4    229.54     63.07   3.639   0.910   +0.0330     1
+task4 chunks_fine       8    229.54     47.42   4.841   0.605   +0.0932     1
+task4 chunks_medium     2    229.54    113.34   2.025   1.013   -0.0125     1
+task4 chunks_medium     4    229.54     62.34   3.682   0.920   +0.0288     1
+task4 chunks_medium     8    229.54     45.82   5.010   0.626   +0.0853     1
+task4 chunks_static     2    229.54    210.70   1.089   0.545   +0.8359     1
+task4 chunks_static     4    229.54    133.93   1.714   0.428   +0.4446     1
+task4 chunks_static     8    229.54     78.18   2.936   0.367   +0.2464     1
+-----------------------------------------------------------------------------
+5. Diagnostics from raw telemetry
+  task2 p=1: comm/pickle overhead=18.63s parent copy=0.69s bytes through pipes=12.40 GiB
+  task2 p=2: comm/pickle overhead=22.65s parent copy=1.32s bytes through pipes=12.40 GiB
+  task2 p=4: comm/pickle overhead=13.10s parent copy=1.39s bytes through pipes=12.40 GiB
+  task2 p=8: comm/pickle overhead=7.63s parent copy=1.44s bytes through pipes=12.40 GiB
+  task3 p=1: barrier wait mean=0.01s max=0.01s cache lines shared at slice boundaries=0 task2 match=True
+  task3 p=2: barrier wait mean=1.53s max=2.22s cache lines shared at slice boundaries=1 task2 match=True
+  task3 p=4: barrier wait mean=2.12s max=2.59s cache lines shared at slice boundaries=3 task2 match=True
+  task3 p=8: barrier wait mean=7.32s max=7.95s cache lines shared at slice boundaries=7 task2 match=True
+  task4 baseline_p1    p=1 chunksize=135424  lambda=1.000 task cost us: median=49 p99=7373 max=20901
+  task4 chunks_static  p=2 chunksize=67712   lambda=1.869 task cost us: median=49 p99=6814 max=16886
+  task4 chunks_medium  p=2 chunksize=8464    lambda=1.000 task cost us: median=50 p99=6795 max=12515
+  task4 chunks_fine    p=2 chunksize=1       lambda=1.000 task cost us: median=51 p99=7094 max=12390
+  task4 chunks_static  p=4 chunksize=33856   lambda=2.310 task cost us: median=50 p99=7406 max=12168
+  task4 chunks_medium  p=4 chunksize=4232    lambda=1.001 task cost us: median=54 p99=7956 max=15253
+  task4 chunks_fine    p=4 chunksize=1       lambda=1.000 task cost us: median=54 p99=7752 max=17717
+  task4 chunks_static  p=8 chunksize=16928   lambda=2.419 task cost us: median=64 p99=12023 max=21878
+  task4 chunks_medium  p=8 chunksize=2116    lambda=1.001 task cost us: median=84 p99=15292 max=22585
+  task4 chunks_fine    p=8 chunksize=1       lambda=1.001 task cost us: median=78 p99=19075 max=31556
+6. Git commit trail
+  3c5e3d3 2026-12-04T10:41:39+05:00 feat: Karp-Flatt tasks 1-4 with kernel telemetry, verifier and run driver
+  8355654 2026-12-04T10:56:25+05:00 wip: task1 calibration in progress (run started 10:53:50)
+  993a02a 2026-12-04T15:33:19+05:00 data: task1 GIL threads vs processes telemetry
+  9754385 2026-12-04T16:05:02+05:00 data: task2 Pool.map IPC stencil telemetry
+  0e8e33c 2026-12-04T16:34:19+05:00 data: task3 SharedMemory barrier stencil telemetry
+  28d691e 2026-12-04T16:52:41+05:00 data: task4 chunk granularity telemetry
+  [PASS] 6 commits so far (+1 for RESULTS.txt, need >= 6)
+================================================================================================
+VERDICT: PASS  (0 failed, 0 warnings)
