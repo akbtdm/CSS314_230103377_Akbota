@@ -1,0 +1,9 @@
+=== 2026-12-04 10:31:32 task1 start: task1_mc.py
+[task1] calibration check N1=27238115 -> T1=195.07s
+[task1] N1 = 27238115 trajectories per worker
+[task1] rqmc_path_integral rep=1 p=1 W/W1=1.000 Tp=195.57s setup=0.068 par=195.50 red=0.007 alpha=0.00039 E=1.000 S_scaled=1.000 pE=1.000 sha=75c1898d9e8a
+[task1] rqmc_path_integral rep=1 p=2 W/W1=2.000 Tp=199.04s setup=0.070 par=198.96 red=0.008 alpha=0.00039 E=0.983 S_scaled=2.000 pE=1.965 sha=2dc3b17b43cd
+[task1] rqmc_path_integral rep=1 p=4 W/W1=4.000 Tp=224.93s setup=0.059 par=224.87 red=0.009 alpha=0.00030 E=0.869 S_scaled=3.999 pE=3.478 sha=046f572ada22
+[task1] rqmc_path_integral rep=1 p=8 W/W1=8.000 Tp=325.11s setup=0.078 par=325.01 red=0.021 alpha=0.00031 E=0.602 S_scaled=7.998 pE=4.812 sha=078a106603f3
+/opt/anaconda3/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 12 leaked semaphore objects to clean up at shutdown: {'/mp-bzn6xxoi', '/mp-bms_ntt8', '/mp-q06e6bky', '/mp-f1b78rs7', '/mp-6qu0_3m2', '/mp-sormja98', '/mp-u20lzo5w', '/mp-n807qoj4', '/mp-ixq8av42', '/mp-39la6axw', '/mp-a1dyqhgr', '/mp-t39txsn4'}
+  warnings.warn(
