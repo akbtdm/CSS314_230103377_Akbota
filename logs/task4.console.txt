@@ -1,0 +1,31 @@
+[task4] image 5888x2944, M = 135424 segment tasks
+[task4] baseline_p1            rep=1 p=1 Tp=  229.54s T1=  229.54s S=1.000 E=1.000 e=   -    sha=eaac08cc31b4
+[task4] chunks_static          rep=1 p=2 Tp=  210.70s T1=  229.54s S=1.089 E=0.545 e=+0.8359 sha=eaac08cc31b4
+         lambda=1.869 chunksize=67712
+[task4] chunks_medium          rep=1 p=2 Tp=  113.34s T1=  229.54s S=2.025 E=1.013 e=-0.0125 sha=eaac08cc31b4
+         lambda=1.000 chunksize=8464
+[task4] chunks_fine            rep=1 p=2 Tp=  115.10s T1=  229.54s S=1.994 E=0.997 e=+0.0029 sha=eaac08cc31b4
+         lambda=1.000 chunksize=1
+[task4] chunks_static          rep=1 p=4 Tp=  133.93s T1=  229.54s S=1.714 E=0.428 e=+0.4446 sha=eaac08cc31b4
+         lambda=2.310 chunksize=33856
+[task4] chunks_medium          rep=1 p=4 Tp=   62.34s T1=  229.54s S=3.682 E=0.920 e=+0.0288 sha=eaac08cc31b4
+         lambda=1.001 chunksize=4232
+[task4] chunks_fine            rep=1 p=4 Tp=   63.07s T1=  229.54s S=3.639 E=0.910 e=+0.0330 sha=eaac08cc31b4
+         lambda=1.000 chunksize=1
+[task4] chunks_static          rep=1 p=8 Tp=   78.18s T1=  229.54s S=2.936 E=0.367 e=+0.2464 sha=eaac08cc31b4
+         lambda=2.419 chunksize=16928
+[task4] chunks_medium          rep=1 p=8 Tp=   45.82s T1=  229.54s S=5.010 E=0.626 e=+0.0853 sha=eaac08cc31b4
+         lambda=1.001 chunksize=2116
+[task4] chunks_fine            rep=1 p=8 Tp=   47.42s T1=  229.54s S=4.841 E=0.605 e=+0.0932 sha=eaac08cc31b4
+         lambda=1.001 chunksize=1
+  summary (means over repetitions):
+    baseline_p1            p=1 T1=  229.54 Tp=  229.54 S=1.000 E=1.000 e=- digests=1
+    chunks_fine            p=2 T1=  229.54 Tp=  115.10 S=1.994 E=0.997 e=+0.0029 digests=1
+    chunks_fine            p=4 T1=  229.54 Tp=   63.07 S=3.639 E=0.910 e=+0.0330 digests=1
+    chunks_fine            p=8 T1=  229.54 Tp=   47.42 S=4.841 E=0.605 e=+0.0932 digests=1
+    chunks_medium          p=2 T1=  229.54 Tp=  113.34 S=2.025 E=1.013 e=-0.0125 digests=1
+    chunks_medium          p=4 T1=  229.54 Tp=   62.34 S=3.682 E=0.920 e=+0.0288 digests=1
+    chunks_medium          p=8 T1=  229.54 Tp=   45.82 S=5.010 E=0.626 e=+0.0853 digests=1
+    chunks_static          p=2 T1=  229.54 Tp=  210.70 S=1.089 E=0.545 e=+0.8359 digests=1
+    chunks_static          p=4 T1=  229.54 Tp=  133.93 S=1.714 E=0.428 e=+0.4446 digests=1
+    chunks_static          p=8 T1=  229.54 Tp=   78.18 S=2.936 E=0.367 e=+0.2464 digests=1
