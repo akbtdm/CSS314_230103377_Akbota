@@ -1,0 +1,18 @@
+[task2] L = 13316073 cells, 500 steps
+[task2] pool_map_ipc           rep=1 p=1 Tp=  292.69s T1=  292.69s S=1.000 E=1.000 e=   -    sha=d87dc00887d6
+[task2] pool_map_ipc           rep=1 p=2 Tp=  167.45s T1=  292.69s S=1.748 E=0.874 e=+0.1442 sha=d87dc00887d6
+[task2] pool_map_ipc           rep=1 p=4 Tp=   96.66s T1=  292.69s S=3.028 E=0.757 e=+0.1070 sha=d87dc00887d6
+[task2] pool_map_ipc           rep=1 p=8 Tp=   72.38s T1=  292.69s S=4.044 E=0.506 e=+0.1397 sha=d87dc00887d6
+[task2] pool_map_ipc           rep=2 p=1 Tp=  291.14s T1=  291.14s S=1.000 E=1.000 e=   -    sha=d87dc00887d6
+[task2] pool_map_ipc           rep=2 p=2 Tp=  166.53s T1=  291.14s S=1.748 E=0.874 e=+0.1440 sha=d87dc00887d6
+[task2] pool_map_ipc           rep=2 p=4 Tp=   97.00s T1=  291.14s S=3.001 E=0.750 e=+0.1109 sha=d87dc00887d6
+[task2] pool_map_ipc           rep=2 p=8 Tp=   70.80s T1=  291.14s S=4.112 E=0.514 e=+0.1351 sha=d87dc00887d6
+[task2] pool_map_ipc           rep=3 p=1 Tp=  294.36s T1=  294.36s S=1.000 E=1.000 e=   -    sha=d87dc00887d6
+[task2] pool_map_ipc           rep=3 p=2 Tp=  166.94s T1=  294.36s S=1.763 E=0.882 e=+0.1343 sha=d87dc00887d6
+[task2] pool_map_ipc           rep=3 p=4 Tp=   97.05s T1=  294.36s S=3.033 E=0.758 e=+0.1063 sha=d87dc00887d6
+[task2] pool_map_ipc           rep=3 p=8 Tp=   70.47s T1=  294.36s S=4.177 E=0.522 e=+0.1307 sha=d87dc00887d6
+  summary (means over repetitions):
+    pool_map_ipc           p=1 T1=  292.73 Tp=  292.73 S=1.000 E=1.000 e=- digests=1
+    pool_map_ipc           p=2 T1=  292.73 Tp=  166.97 S=1.753 E=0.877 e=+0.1408 digests=1
+    pool_map_ipc           p=4 T1=  292.73 Tp=   96.90 S=3.021 E=0.755 e=+0.1081 digests=1
+    pool_map_ipc           p=8 T1=  292.73 Tp=   71.21 S=4.111 E=0.514 e=+0.1352 digests=1
