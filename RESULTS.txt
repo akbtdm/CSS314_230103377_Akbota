@@ -1,0 +1,105 @@
+====================================================================================================
+GUSTAFSON WEAK-SCALING LAB - verification report
+====================================================================================================
+1. Telemetry files
+  [PASS] logs/task1.jsonl exists
+  [PASS] task1: run_start record with host info
+  [PASS] task1: calibration record
+  [PASS] task1: 12 trial records carry PIDs, perf_counter_ns, phases, per-worker getrusage, SHA-256
+  [PASS] logs/task2.jsonl exists
+  [PASS] task2: run_start record with host info
+  [PASS] task2: calibration record
+  [PASS] task2: 8 trial records carry PIDs, perf_counter_ns, phases, per-worker getrusage, SHA-256
+  [PASS] logs/task3.jsonl exists
+  [PASS] task3: run_start record with host info
+  [PASS] task3: calibration record
+  [PASS] task3: 8 trial records carry PIDs, perf_counter_ns, phases, per-worker getrusage, SHA-256
+  [PASS] logs/task4.jsonl exists
+  [PASS] task4: run_start record with host info
+  [PASS] task4: calibration record
+  [PASS] task4: 8 trial records carry PIDs, perf_counter_ns, phases, per-worker getrusage, SHA-256
+  [INFO] host: Apple M4 | 4P+6E cores | MacBook-Pro-akbota.local | login=akbota (pwd.getpwuid(os.getuid())) | Python 3.13.5
+2. Determinism / hash consistency
+  [PASS] task1: repeated trials give identical SHA-256 for every p ({1: 'ccbf321c4040', 2: 'c5008da14bdf', 4: '779cf9535970', 8: '9c5ea8f9d78c'})
+  [PASS] task2: repeated trials give identical SHA-256 for every p ({1: '5d67042f62d8', 2: '8def4fc26d5a', 4: '69824a81153a', 8: 'ce232409ecb4'})
+  [PASS] task3: repeated trials give identical SHA-256 for every p ({1: '436501955669', 2: '11797cabcdb1', 4: '41cf6b1c26b8', 8: 'a300766ac2e2'})
+  [PASS] task4 p=1: IPC digest == SharedMemory digest (ipc_pool_map=828add642f26, shm_barrier=828add642f26)
+  [PASS] task4 p=2: IPC digest == SharedMemory digest (ipc_pool_map=a84d742270f5, shm_barrier=a84d742270f5)
+  [PASS] task4 p=4: IPC digest == SharedMemory digest (ipc_pool_map=7171b0a0b6fa, shm_barrier=7171b0a0b6fa)
+  [PASS] task4 p=8: IPC digest == SharedMemory digest (ipc_pool_map=e691de94b01f, shm_barrier=e691de94b01f)
+  [PASS] task4: both variants present for p in {1,2,4,8}
+3. Runtime gate and chronology
+  [PASS] cumulative recorded trial time 7927.3 s (132.1 min) >= 5700 s
+  [PASS] record timestamps strictly follow task order 1 -> 4
+  [INFO] wall-clock span of telemetry: 77143 s (1285.7 min)
+  [PASS] task1: every T1(W1) in [180, 210] s -> 194.2, 194.7, 194.5
+  [INFO] task2: T1(W1) = 145.8, 133.3 s (target ~150 s)
+  [INFO] task3: T1(W1) = 145.9, 146.5 s (target ~150 s)
+  [INFO] task4: T1(W1) = 160.5, 162.5 s (target ~160 s)
+4. Weak-scaling summary (means over trials; E_weak = mean T1 / mean Tp)
+task  variant             p  W(p)/W1   Tp [s]  Tsetup  Treduce  alpha_p  E_weak S_scaled    p*E wkr max/min
+-----------------------------------------------------------------------------------------------------------
+task1 rqmc_path_integral  1   1.0000   194.44   0.063    0.006  0.00036   1.000    1.000   1.00       1.00x
+task1 rqmc_path_integral  2   2.0000   200.40   0.074    0.008  0.00041   0.970    2.000   1.94       1.02x
+task1 rqmc_path_integral  4   4.0000   212.26   0.077    0.010  0.00041   0.916    3.999   3.66       1.01x
+task1 rqmc_path_integral  8   8.0000   303.18   0.093    0.019  0.00037   0.641    7.997   5.13       1.01x
+-----------------------------------------------------------------------------------------------------------
+task2 strided_rmw         1   1.0000   139.53   0.073    0.011  0.00061   1.000    1.000   1.00       1.00x
+task2 strided_rmw         2   2.0000   166.10   0.070    0.015  0.00051   0.840    1.999   1.68       1.00x
+task2 strided_rmw         4   4.0000   233.97   0.059    0.023  0.00035   0.596    3.999   2.39       1.00x
+task2 strided_rmw         8   8.0000   385.19   0.103    0.037  0.00036   0.362    7.997   2.90       1.00x
+-----------------------------------------------------------------------------------------------------------
+task3 merge_dedup_xcorr   1   1.0000   146.18   0.066    0.395  0.00315   1.000    1.000   1.00       1.00x
+task3 merge_dedup_xcorr   2   2.0000   171.59   0.046    1.562  0.00929   0.852    1.991   1.70       1.04x
+task3 merge_dedup_xcorr   4   4.0000   216.99   0.094    2.810  0.01416   0.674    3.958   2.69       1.04x
+task3 merge_dedup_xcorr   8   8.0000   305.64   0.106    6.216  0.02165   0.478    7.848   3.83       1.03x
+-----------------------------------------------------------------------------------------------------------
+task4 ipc_pool_map        1   1.0000   160.50   0.047    0.008  0.00084   1.000    1.000   1.00       1.00x
+task4 ipc_pool_map        2   1.9999   171.04   0.058    0.009  0.00105   0.938    1.999   1.88       1.01x
+task4 ipc_pool_map        4   4.0000   198.29   0.062    0.013  0.00124   0.809    3.996   3.24       1.01x
+task4 ipc_pool_map        8   8.0002   301.57   0.117    0.045  0.00138   0.532    7.990   4.26       1.01x
+task4 shm_barrier         1   1.0000   162.51   0.047    0.008  0.00034   1.000    1.000   1.00       1.00x
+task4 shm_barrier         2   1.9999   174.45   0.049    0.008  0.00033   0.932    2.000   1.86       1.01x
+task4 shm_barrier         4   4.0000   197.56   0.085    0.012  0.00049   0.823    3.999   3.29       1.01x
+task4 shm_barrier         8   8.0002   300.19   0.190    0.022  0.00071   0.541    7.995   4.33       1.01x
+-----------------------------------------------------------------------------------------------------------
+5. Task-specific diagnostics (from raw telemetry)
+  task1 p=1: estimate=0.805019 exact=0.805018 |err|=1.18e-06 stderr=3.27e-05
+  task1 p=2: estimate=0.805011 exact=0.805018 |err|=6.92e-06 stderr=8.10e-06
+  task1 p=4: estimate=0.805008 exact=0.805018 |err|=9.76e-06 stderr=3.69e-06
+  task1 p=8: estimate=0.805015 exact=0.805018 |err|=2.83e-06 stderr=4.35e-06
+  task2 rep=1 p=1: footprint=0.12 GiB aggregate=14.1 GB/s per-worker peak RSS=429 MiB
+  task2 rep=1 p=2: footprint=0.25 GiB aggregate=24.3 GB/s per-worker peak RSS=395 MiB
+  task2 rep=1 p=4: footprint=0.50 GiB aggregate=35.3 GB/s per-worker peak RSS=369 MiB
+  task2 rep=1 p=8: footprint=1.00 GiB aggregate=44.4 GB/s per-worker peak RSS=371 MiB
+  task2 rep=2 p=1: footprint=0.12 GiB aggregate=15.5 GB/s per-worker peak RSS=330 MiB
+  task2 rep=2 p=2: footprint=0.25 GiB aggregate=25.4 GB/s per-worker peak RSS=364 MiB
+  task2 rep=2 p=4: footprint=0.50 GiB aggregate=35.1 GB/s per-worker peak RSS=401 MiB
+  task2 rep=2 p=8: footprint=1.00 GiB aggregate=41.3 GB/s per-worker peak RSS=371 MiB
+  task3 rep=1 p=1: records=4435115 collisions=2294 Treduce=0.40s alpha=0.0031
+  task3 rep=1 p=2: records=8869874 collisions=9039 Treduce=1.88s alpha=0.0099
+  task3 rep=1 p=4: records=17739071 collisions=36173 Treduce=2.75s alpha=0.0108
+  task3 rep=1 p=8: records=35476258 collisions=145562 Treduce=6.21s alpha=0.0171
+  task3 rep=2 p=1: records=4435115 collisions=2294 Treduce=0.39s alpha=0.0032
+  task3 rep=2 p=2: records=8869874 collisions=9039 Treduce=1.24s alpha=0.0087
+  task3 rep=2 p=4: records=17739071 collisions=36173 Treduce=2.87s alpha=0.0175
+  task3 rep=2 p=8: records=35476258 collisions=145562 Treduce=6.22s alpha=0.0262
+  task4 ipc_pool_map  p=1 N=8284: comm/sync=0.021s serial-in-loop=0.079s pickled=6.6 MiB momentum=1.06e-03
+  task4 shm_barrier   p=1 N=8284: comm/sync=0.001s serial-in-loop=0.000s pickled=0.0 MiB momentum=1.06e-03
+  task4 ipc_pool_map  p=2 N=11715: comm/sync=0.019s serial-in-loop=0.113s pickled=18.6 MiB momentum=2.04e-04
+  task4 shm_barrier   p=2 N=11715: comm/sync=1.474s serial-in-loop=0.000s pickled=0.0 MiB momentum=2.04e-04
+  task4 ipc_pool_map  p=4 N=16568: comm/sync=0.036s serial-in-loop=0.172s pickled=52.6 MiB momentum=2.48e-04
+  task4 shm_barrier   p=4 N=16568: comm/sync=2.052s serial-in-loop=0.000s pickled=0.0 MiB momentum=2.48e-04
+  task4 ipc_pool_map  p=8 N=23431: comm/sync=0.106s serial-in-loop=0.254s pickled=148.7 MiB momentum=9.23e-05
+  task4 shm_barrier   p=8 N=23431: comm/sync=1.930s serial-in-loop=0.000s pickled=0.0 MiB momentum=9.23e-05
+6. Git commit trail
+  ad51e13 2026-12-04T09:59:30+05:00 chore: init gustafson-scaling-lab and telemetry helpers
+  196b38b 2026-12-04T10:21:12+05:00 feat: telemetry-bound weak-scaling tasks 1-4, verifier and run driver
+  c27ed87 2026-12-04T10:53:48+05:00 chore: keep interrupted task1 attempt (10:31-10:53), paused to run karp-flatt lab first
+  a8baa4e 2026-12-04T18:04:33+05:00 data: task1 Monte Carlo weak-scaling telemetry
+  3fe8a3c 2026-12-04T18:35:27+05:00 data: task2 memory-bandwidth telemetry
+  1a87b14 2026-12-05T13:50:34+05:00 data: task3 serial-aggregation telemetry
+  599821a 2026-12-05T14:18:26+05:00 data: task4 N-body IPC vs SharedMemory telemetry
+  [PASS] 7 commits so far (+1 for RESULTS.txt -> >= 6)
+====================================================================================================
+VERDICT: PASS  (0 failed, 0 warnings)
