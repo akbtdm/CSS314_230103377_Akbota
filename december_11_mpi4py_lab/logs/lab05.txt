@@ -1,0 +1,37 @@
+$ mpirun -np 5 python3 lab05_tag_forensics.py
+=== Lab 2.1 tag forensics ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=5 MPI=Open MPI v5.0.11
+PIDs: r0=96719, r1=96720, r2=96721, r3=96722, r4=96723
+FAULTY collector, 20 trials, 4 workers x 2 phases (arrival order as received):
+  trial  0: w3p1 w2p1 w3p2 w4p1 w2p2 w4p2 w1p1 w1p2 | P2-before-all-P1=True inversions=2 wrong-phase-steps=1
+  trial  1: w2p1 w3p1 w1p1 w2p2 w3p2 w4p1 w4p2 w1p2 | P2-before-all-P1=True inversions=1 wrong-phase-steps=1
+  trial  2: w2p1 w3p1 w4p1 w4p2 w1p1 w2p2 w3p2 w1p2 | P2-before-all-P1=True inversions=1 wrong-phase-steps=1
+  trial  3: w4p1 w2p1 w4p2 w1p1 w2p2 w1p2 w3p1 w3p2 | P2-before-all-P1=True inversions=2 wrong-phase-steps=1
+  trial  4: w4p1 w1p1 w4p2 w3p1 w1p2 w3p2 w2p1 w2p2 | P2-before-all-P1=True inversions=2 wrong-phase-steps=1
+  trial  5: w1p1 w4p1 w4p2 w1p2 w3p1 w3p2 w2p1 w2p2 | P2-before-all-P1=True inversions=2 wrong-phase-steps=2
+  trial  6: w1p1 w4p1 w3p1 w4p2 w1p2 w3p2 w2p1 w2p2 | P2-before-all-P1=True inversions=1 wrong-phase-steps=1
+  trial  7: w4p1 w4p2 w1p1 w1p2 w2p1 w2p2 w3p1 w3p2 | P2-before-all-P1=True inversions=3 wrong-phase-steps=2
+  trial  8: w1p1 w4p1 w4p2 w1p2 w2p1 w2p2 w3p1 w3p2 | P2-before-all-P1=True inversions=2 wrong-phase-steps=2
+  trial  9: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 10: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 11: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 12: w2p1 w4p1 w3p1 w4p2 w1p1 w2p2 w1p2 w3p2 | P2-before-all-P1=True inversions=1 wrong-phase-steps=1
+  trial 13: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 14: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 15: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 16: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 17: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 18: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+  trial 19: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | P2-before-all-P1=False inversions=0 wrong-phase-steps=0
+-> Phase 2 overtook a Phase 1 message of another worker in 10/20 trials (50%), 17 inverted phase-1 messages in total; step-aligned slots corrupted in 10/20 trials
+
+FIXED collector (probe(ANY_SOURCE, tag=phase) + recv(src, phase)), 20 trials:
+  trial  0: w4p1 w3p1 w1p1 w2p1 w3p2 w4p2 w1p2 w2p2 | values ok=True phases in order=True
+  trial  1: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | values ok=True phases in order=True
+  trial  2: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | values ok=True phases in order=True
+  trial  3: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | values ok=True phases in order=True
+  trial  4: w1p1 w2p1 w4p1 w3p1 w4p2 w1p2 w2p2 w3p2 | values ok=True phases in order=True
+  ... (15 more)
+-> 20/20 trials reconstructed deterministically (every value == S + src*100 + phase, all phase-1 before phase-2); 4 distinct worker orders seen inside phase 1 (async arrival kept)
+[exit code 0]
+

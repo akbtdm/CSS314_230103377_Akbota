@@ -1,0 +1,23 @@
+$ mpirun -np 6 python3 lab14_dynamic_pool.py
+=== Lab 4.4 dynamic task pool ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=6 MPI=Open MPI v5.0.11
+PIDs: r0=96825, r1=96826, r2=96827, r3=96828, r4=96829, r5=96830
+reporting the median-wall round of 5
+64 tasks: N_t = 10^12 + (S % 10^6) + t*9973, S % 10^6 = 571781, N_0 = 1000000571781, N_63 = 1000001200080
+task cost: min 0.00 ms, max 34.46 ms, ratio 8892x; primes found: 4
+  heaviest t=10: 1000000671511 = 1000000671511 (34.5 ms on worker 2)
+  heaviest t=40: 1000000970701 = 1000000970701 (32.2 ms on worker 4)
+  heaviest t=26: 1000000831079 = 1000000831079 (31.9 ms on worker 5)
+worker     pid tasks   busy s  share   util
+     1   96826    23    0.053  17.2%  66.7%
+     2   96827     7    0.058  18.8%  72.8%
+     3   96828     8    0.054  17.4%  67.4%
+     4   96829    11    0.065  20.9%  81.0%
+     5   96830    15    0.080  25.7%  99.8%
+load imbalance max/mean busy = 1.287; workers acknowledged STOP after [23, 7, 8, 11, 15] tasks
+first 12 completions (task, worker): [(2, 3), (0, 1), (3, 4), (4, 5), (1, 2), (9, 2), (6, 1), (11, 1), (5, 3), (12, 1), (14, 1), (15, 1)]
+pool wall per round: [0.0771, 0.0814, 0.074, 0.0799, 0.0821] s; serial per round: [0.2458, 0.2412, 0.2414, 0.2428, 0.2389] s (medians used)
+serial baseline (rank 0, same code): 0.241 s; parallel pool wall: 0.080 s
+speedup = 3.02x on 5 workers (efficiency 60%); results identical to serial: True; products == N_t: True
+[exit code 0]
+

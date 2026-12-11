@@ -1,0 +1,50 @@
+$ python3 lab02_eager_probe.py
+=== Lab 1.2 eager-limit probe (driver) ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 driver_pid=96605
+Phase A: binary search over k in [4, 20], N = 2^k
+  probe N=      16 (     128 B): completes  | OK rank=1 pid=96608 N=16 bytes=128 t=265.7us data_ok=True
+  probe N= 1048576 ( 8388608 B): DEADLOCK (watchdog 2 s)  | DEADLOCK rank=0 pid=96610 N=1048576 bytes=8388608
+  probe N=    4096 (   32768 B): DEADLOCK (watchdog 2 s)  | DEADLOCK rank=1 pid=96620 N=4096 bytes=32768
+  probe N=     256 (    2048 B): completes  | OK rank=1 pid=96624 N=256 bytes=2048 t=10246.8us data_ok=True
+  probe N=    1024 (    8192 B): DEADLOCK (watchdog 2 s)  | DEADLOCK rank=1 pid=96627 N=1024 bytes=8192
+  probe N=     512 (    4096 B): DEADLOCK (watchdog 2 s)  | DEADLOCK rank=0 pid=96667 N=512 bytes=4096
+-> N=2^8 completes, N=2^9 deadlocks
+Phase B: binary search on N between 2^lo and 2^hi (8-byte steps)
+  probe N=     384 (    3072 B): completes  | OK rank=1 pid=96671 N=384 bytes=3072 t=127.5us data_ok=True
+  probe N=     448 (    3584 B): completes  | OK rank=0 pid=96673 N=448 bytes=3584 t=122.5us data_ok=True
+  probe N=     480 (    3840 B): completes  | OK rank=0 pid=96676 N=480 bytes=3840 t=97.5us data_ok=True
+  probe N=     496 (    3968 B): completes  | OK rank=0 pid=96679 N=496 bytes=3968 t=87.6us data_ok=True
+  probe N=     504 (    4032 B): DEADLOCK (watchdog 2 s)  | DEADLOCK rank=1 pid=96683 N=504 bytes=4032
+  probe N=     500 (    4000 B): completes  | OK rank=0 pid=96685 N=500 bytes=4000 t=23374.6us data_ok=True
+  probe N=     502 (    4016 B): completes  | OK rank=0 pid=96688 N=502 bytes=4016 t=3079.3us data_ok=True
+  probe N=     503 (    4024 B): DEADLOCK (watchdog 2 s)  | DEADLOCK rank=0 pid=96693 N=503 bytes=4024
+Phase C: re-check both sides of the boundary
+  probe N=     502 (    4016 B): completes  | OK rank=0 pid=96696 N=502 bytes=4016 t=316.8us data_ok=True
+  probe N=     503 (    4024 B): DEADLOCK (watchdog 2 s)  | DEADLOCK rank=0 pid=96699 N=503 bytes=4024
+RESULT: largest completing payload = 502 int64 = 4016 bytes; smallest deadlocking payload = 503 int64 = 4024 bytes; boundary reproducible: True; probes run: 16
+
+Phase D: fixed version with comm.Sendrecv for k = 4..20
+=== Lab 1.2 Sendrecv fix ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=2 MPI=Open MPI v5.0.11
+PIDs: r0=96702, r1=96703
+  k        N     bytes sha256(r0 recv)[:16] sha256(r1 recv)[:16] verified
+  4       16       128 eb354eaa11732723     4d0c5ef40f9aa8d5     True
+  5       32       256 b58103627ff16e50     88557d3f92568050     True
+  6       64       512 9c6995d631776b4c     a62b5ba3b9c64d47     True
+  7      128      1024 f03b1e45696ae4d3     08d6c79bea5d51b0     True
+  8      256      2048 161b5113735f47a7     a506a8b3f437949d     True
+  9      512      4096 ddc89ac196bc4190     3f5fb78ad12e9cc9     True
+ 10     1024      8192 91e7d7b45622c71a     6e4e8d8a1052eb32     True
+ 11     2048     16384 8bd61d8b69e9bc47     3108ec34f2d7a9c6     True
+ 12     4096     32768 28801fe8b8b23b8b     7fd55a99acf8ffef     True
+ 13     8192     65536 0faff7a5f988bb1b     957dab7d5d6b3ee5     True
+ 14    16384    131072 45ee73b433e1b2e3     dd74b90b1e60edc6     True
+ 15    32768    262144 eff870a03410d9ba     a68ff51230805b65     True
+ 16    65536    524288 91920d3bd4d10ff9     00d1bd87dd163d20     True
+ 17   131072   1048576 9ce1a08f3077ddd5     4440a02158e0502f     True
+ 18   262144   2097152 fc926fbe24e129c3     3f3f7c6481832f74     True
+ 19   524288   4194304 47ef51075c30c062     71e200737104c02e     True
+ 20  1048576   8388608 e081fae0be0ad296     5abba31b23042e10     True
+Sendrecv: all 17 sizes exchanged without deadlock, checksums == sha256(full(N, S+peer)): True
+[exit code 0]
+

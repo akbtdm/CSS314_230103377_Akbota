@@ -1,0 +1,8 @@
+# run_all.sh started 2026-12-11 13:56:21
+Darwin MacBook-Pro-akbota.local 24.5.0 Darwin Kernel Version 24.5.0: Tue Apr 22 19:54:43 PDT 2025; root:xnu-11417.121.6~2/RELEASE_ARM64_T8132 arm64
+mpirun (Open MPI) 5.0.11
+python 3.13.5 mpi4py 4.1.2 numpy 2.1.3
+Apple M4
+4
+6
+# run_all.sh finished 2026-12-11 13:57:13

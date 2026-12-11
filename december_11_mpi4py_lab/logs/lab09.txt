@@ -1,0 +1,23 @@
+$ mpirun -np 8 python3 lab09_mc_integral.py
+=== Lab 3.2 Monte Carlo 5D integral ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=8 MPI=Open MPI v5.0.11
+PIDs: r0=96782, r1=96783, r2=96784, r3=96785, r4=96786, r5=96787, r6=96788, r7=96789
+SeedSequence(S).spawn(size) - per-rank child streams:
+  rank 0: entropy=2968571781 spawn_key=(0,) first draws=[0.95183, 0.449207] local mean=0.197687
+  rank 1: entropy=2968571781 spawn_key=(1,) first draws=[0.05716, 0.707612] local mean=0.197562
+  rank 2: entropy=2968571781 spawn_key=(2,) first draws=[0.559051, 0.145357] local mean=0.197633
+  rank 3: entropy=2968571781 spawn_key=(3,) first draws=[0.069516, 0.528595] local mean=0.197713
+  rank 4: entropy=2968571781 spawn_key=(4,) first draws=[0.217802, 0.997888] local mean=0.197619
+  rank 5: entropy=2968571781 spawn_key=(5,) first draws=[0.432531, 0.912] local mean=0.197568
+  rank 6: entropy=2968571781 spawn_key=(6,) first draws=[0.494812, 0.198509] local mean=0.197751
+  rank 7: entropy=2968571781 spawn_key=(7,) first draws=[0.898603, 0.933255] local mean=0.197725
+samples: 20,000,000 total (2,500,000 per rank x 8), slowest rank 0.12 s
+single Allreduce([n, sum f, sum f^2]) -> n=20000000, sum=3953144.079974, sumsq=1237637.583969
+I_hat           = 0.19765720
+pooled variance = 0.02281351  (std 0.151041)
+standard error  = 3.377e-05
+99% CI          = [0.19757021, 0.19774420]  (half-width 8.70e-05)
+sanity: Gauss-Legendre 12^5 reference = 0.19766749, |I_hat - ref| = 1.03e-05 = 0.30 SE, inside 99% CI: True
+between-rank std of local means = 7.209e-05 vs expected sqrt(var/n_rank) = 9.553e-05 (independent streams -> ratio ~1: 0.75)
+[exit code 0]
+

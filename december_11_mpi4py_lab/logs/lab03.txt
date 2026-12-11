@@ -1,0 +1,19 @@
+$ mpirun -np 4 python3 lab03_buffer_bench.py
+=== Lab 1.3 pickle vs buffer broadcast ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=4 MPI=Open MPI v5.0.11
+PIDs: r0=96705, r1=96706, r2=96707, r3=96708
+matrix (4096, 4096) float64 = 128 MiB, 2 warmup + 15 timed, time = slowest rank per iteration (MPI.Wtime)
+method                     mean ms    median       min       max     std   GiB/s  sha ok
+comm.bcast (pickle)          59.80     58.51     57.87     76.33    4.47    2.09  True
+comm.Bcast (buffer)          10.36     10.15      9.64     11.35    0.62   12.06  True
+speedup Bcast vs bcast (mean): 5.77x
+
+Non-contiguous slice M[:, ::2]:
+  shape=(4096, 2048) strides=(32768, 16) C_CONTIGUOUS=False owns_data=False
+  rank 0: comm.Bcast(M[:, ::2]) REJECTED -> BufferError: dlpack: buffer is not contiguous
+  rank 1: comm.Bcast(M[:, ::2]) REJECTED -> BufferError: dlpack: buffer is not contiguous
+  rank 2: comm.Bcast(M[:, ::2]) REJECTED -> BufferError: dlpack: buffer is not contiguous
+  rank 3: comm.Bcast(M[:, ::2]) REJECTED -> BufferError: dlpack: buffer is not contiguous
+  with np.ascontiguousarray: shape=(4096, 2048) strides=(16384, 8) copy=64 MiB, all ranks equal to M[:, ::2]: True
+[exit code 0]
+

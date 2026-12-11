@@ -1,0 +1,32 @@
+$ python3 lab07_collective_sync.py
+=== Lab 2.3 driver: S=2968571781, -np 4, tol=0.05, iterations 1..499 ===
+Analytic first-exit iteration per rank (res = |sin(S + rank*it)| < 0.05):
+  rank 0: never   (rank 0 residual is constant |sin(S)| = 0.732138)
+  rank 1: 4
+  rank 2: 2
+  rank 3: 61
+-> predicted divergence: rank 2 leaves at it=2, the others enter allreduce #2 with only 3 of 4 participants
+
+FAULTY run (3 s watchdog per rank):
+  rank 0 pid=96765: HUNG 3 s in allreduce at it=2
+  rank 1 pid=96766: HUNG 3 s in allreduce at it=2
+  rank 2 pid=96767: EXITS loop at it=2 (res=0.036944 < 0.05) after 1 allreduce calls
+  rank 2 pid=96767: HUNG 3 s in MPI_Finalize (after leaving the loop) at it=2
+  rank 3 pid=96768: HUNG 3 s in allreduce at it=2
+  mpirun exit code 4 (hang reproduced)
+=== Lab 2.3 synchronized termination ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=4 MPI=Open MPI v5.0.11
+PIDs: r0=96770, r1=96771, r2=96772, r3=96773
+
+Protocol MPI.LOR  (any rank converged -> all stop)
+  it=  1: r0=0.73214 r1=0.17760 r2=0.92405 r3=0.82094 | global=0.177598 stop=False
+  it=  2: r0=0.73214 r1=0.92405 r2=0.03694 r3=0.89330 | global=0.036944 stop=True
+  -> CONVERGED at iteration 2, global residual 0.036944; stop iteration on every rank: [2, 2, 2, 2] (all equal: True)
+
+Protocol MPI.LAND / global MAX residual (all ranks converged)
+  it=  1: r0=0.73214 r1=0.17760 r2=0.92405 r3=0.82094 | global=0.924051 stop=False
+  it=  2: r0=0.73214 r1=0.92405 r2=0.03694 r3=0.89330 | global=0.924051 stop=False
+  it=  3: r0=0.73214 r1=0.82094 r2=0.89330 r3=0.94779 | global=0.947790 stop=False
+  -> NOT converged (loop bound reached, no hang) at iteration 499, global residual 0.972255; stop iteration on every rank: [499, 499, 499, 499] (all equal: True)
+[exit code 0]
+

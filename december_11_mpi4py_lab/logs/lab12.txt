@@ -1,0 +1,20 @@
+$ mpirun -np 8 python3 lab12_comm_split.py
+=== Lab 4.2 Split / Split_type / Exscan / Intercomm ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=8 MPI=Open MPI v5.0.11
+PIDs: r0=96811, r1=96812, r2=96813, r3=96814, r4=96815, r5=96816, r6=96817, r7=96818
+local vectors: 500 int64 in [0, 1000), seeded with S + world_rank
+world color  sub  shm shm_sz sum(local) sum(Exscan)  grp total remote tot  inter checksum   ok
+    0     0    0    0      8     243769           0     987899     990764  39f1b1ff16e5e053 True
+    1     1    0    1      8     251807           0     990764     987899  39f1b1ff16e5e053 True
+    2     0    1    2      8     243953      243769     987899     990764  39f1b1ff16e5e053 True
+    3     1    1    3      8     244641      251807     990764     987899  39f1b1ff16e5e053 True
+    4     0    2    4      8     263936      487722     987899     990764  39f1b1ff16e5e053 True
+    5     1    2    5      8     247551      496448     990764     987899  39f1b1ff16e5e053 True
+    6     0    3    6      8     236241      751658     987899     990764  39f1b1ff16e5e053 True
+    7     1    3    7      8     246765      743999     990764     987899  39f1b1ff16e5e053 True
+Exscan prefix == serial exclusive prefix within each colour: True
+intercomm (is_inter, local size, remote size) per rank: [(True, 4, 4)]
+all ranks agree on inter-group checksum: True (39f1b1ff16e5e053); equals flat world Allreduce: True
+even total 987899 + odd total 990764 = 1978663
+[exit code 0]
+

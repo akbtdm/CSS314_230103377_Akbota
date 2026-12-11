@@ -1,0 +1,13 @@
+$ mpirun -np 2 python3 lab11_derived_vector.py
+=== Lab 4.1 derived vector datatype ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=2 MPI=Open MPI v5.0.11
+PIDs: r0=96808, r1=96809
+matrix (1000, 1000) float64 seeded with S, column c = S % 1000 = 781
+Create_vector(count=1000, blocklength=1, stride=1000): size=8000 B (= 1000 doubles), lb=0, extent=7992008 B
+send buffer = M.reshape(-1)[781:] -> shares memory with M: True, owns data: False, byte offset 6248 = 781 x 8
+Python allocations during Send: peak 976 B, growth 744 B (an 8000 B column copy would show up here)
+rank 1 received 1000 doubles, first 3 = [0.6382916375166141, 0.28357151953586135, 0.49990687794516153]
+sha256 recv[:16]=e5429096b5b35293  sha256 M[:, c][:16]=e5429096b5b35293
+bit-for-bit equal: True; vec.Free() -> DATATYPE_NULL: True
+[exit code 0]
+

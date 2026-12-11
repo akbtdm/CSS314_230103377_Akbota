@@ -1,0 +1,16 @@
+$ mpirun -np 8 python3 lab04_ring_overlap.py
+=== Lab 1.4 ring overlap ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=8 MPI=Open MPI v5.0.11
+PIDs: r0=96710, r1=96711, r2=96712, r3=96713, r4=96714, r5=96715, r6=96716, r7=96717
+ring of 8 ranks, vector 2000000 float64 = 15.3 MiB/hop, 8 hops/trip, work/hop = 48 matvecs 512x512, median of 15 trips
+initial value rank0 = (S%97)+0*0.5 = 77.0
+mode                  median s    min s   ms/hop  vector home (allclose)
+comm-only               0.0313   0.0287     3.92  True
+compute-only            0.0213   0.0202     2.67  True
+serialized              0.0644   0.0572     8.05  True
+overlapped              0.0613   0.0548     7.66  True
+overlapped+Testall      0.0588   0.0543     7.35  True
+overlapped: saves 3.2 ms vs serialized = 15% of the hideable time (min(comm, compute) = 21.3 ms); speedup 1.05x
+overlapped+Testall: saves 5.6 ms vs serialized = 26% of the hideable time (min(comm, compute) = 21.3 ms); speedup 1.10x
+[exit code 0]
+

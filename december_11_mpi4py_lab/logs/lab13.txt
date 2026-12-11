@@ -1,0 +1,22 @@
+$ mpirun -np 4 python3 lab13_mpi_io.py
+=== Lab 4.3 MPI-IO collective write ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=4 MPI=Open MPI v5.0.11
+PIDs: r0=96820, r1=96821, r2=96822, r3=96823
+file: output_2968571781.bin
+  rank 0: Set_view(disp=     0 B = rank*25000*8), Write_all 25000 int64 in 1.65 ms
+  rank 1: Set_view(disp=200000 B = rank*25000*8), Write_all 25000 int64 in 0.99 ms
+  rank 2: Set_view(disp=400000 B = rank*25000*8), Write_all 25000 int64 in 1.44 ms
+  rank 3: Set_view(disp=600000 B = rank*25000*8), Write_all 25000 int64 in 1.26 ms
+np.fromfile readback: 100000 int64 (800000 bytes)
+  block 0: first=2968571781 last=2968596780 (expected first S+0*100000=2968571781)
+  block 1: first=2968671781 last=2968696780 (expected first S+1*100000=2968671781)
+  block 2: first=2968771781 last=2968796780 (expected first S+2*100000=2968771781)
+  block 3: first=2968871781 last=2968896780 (expected first S+3*100000=2968871781)
+  check file size == size*25000*8: True
+  check element count: True
+  check equals S + r*100000 + k layout: True
+  check strictly increasing: True
+  check each rank block contiguous (+1 steps): True
+deleted after verification: True
+[exit code 0]
+

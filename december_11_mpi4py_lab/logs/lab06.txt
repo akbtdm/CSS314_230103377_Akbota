@@ -1,0 +1,54 @@
+$ python3 lab06_scatterv_repair.py
+=== Lab 2.2 driver: S=2968571781, L=1279, runs -np (3, 5, 7) ===
+=== Lab 2.2 Scatterv repair, -np 3 ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=3 MPI=Open MPI v5.0.11
+PIDs: r0=96726, r1=96727, r2=96728
+L = 1000 + (S % 313) = 1279, P = 3, L // P = 426, L % P = 1
+[bug 1 element loss]   counts=[426, 426, 426] sum=1278 vs L=1279: 1 elements never scattered/gathered, indices [1278]
+[bug 3 type/layout]    int64 bytes sent as MPI.DOUBLE: first ints [4, 3, 3] arrive as [2e-323, 1.5e-323, 1.5e-323] (silent reinterpretation)
+[fixed] counts=[427, 426, 426]
+        displs=[0, 427, 853]  sum(counts)=1279 == L: True
+        zero-tolerance np.array_equal(out, serial)=True, mismatches=0, max|diff|=0.0e+00
+        PASS -np 3: all 1279 elements bit-identical
+[bug 2 buffer sizing]  counts fixed, local_buf still L//P=426 (mpirun rc=4):
+  rank 0: needs 427, buffer 426 -> MPI.Exception class 15: MPI_ERR_TRUNCATE: message truncated
+  rank 1: needs 426, buffer 426 -> HANG: still blocked in Scatterv after 3 s
+  rank 2: needs 426, buffer 426 -> HANG: still blocked in Scatterv after 3 s
+=== Lab 2.2 Scatterv repair, -np 5 ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=5 MPI=Open MPI v5.0.11
+PIDs: r0=96734, r1=96735, r2=96736, r3=96737, r4=96738
+L = 1000 + (S % 313) = 1279, P = 5, L // P = 255, L % P = 4
+[bug 1 element loss]   counts=[255, 255, 255, 255, 255] sum=1275 vs L=1279: 4 elements never scattered/gathered, indices [1275, 1276, 1277, 1278]
+[bug 3 type/layout]    int64 bytes sent as MPI.DOUBLE: first ints [4, 3, 3] arrive as [2e-323, 1.5e-323, 1.5e-323] (silent reinterpretation)
+[fixed] counts=[256, 256, 256, 256, 255]
+        displs=[0, 256, 512, 768, 1024]  sum(counts)=1279 == L: True
+        zero-tolerance np.array_equal(out, serial)=True, mismatches=0, max|diff|=0.0e+00
+        PASS -np 5: all 1279 elements bit-identical
+[bug 2 buffer sizing]  counts fixed, local_buf still L//P=255 (mpirun rc=4):
+  rank 0: needs 256, buffer 255 -> MPI.Exception class 15: MPI_ERR_TRUNCATE: message truncated
+  rank 1: needs 256, buffer 255 -> HANG: still blocked in Scatterv after 3 s
+  rank 2: needs 256, buffer 255 -> HANG: still blocked in Scatterv after 3 s
+  rank 3: needs 256, buffer 255 -> HANG: still blocked in Scatterv after 3 s
+  rank 4: needs 255, buffer 255 -> HANG: still blocked in Scatterv after 3 s
+=== Lab 2.2 Scatterv repair, -np 7 ===
+user=akbota host=MacBook-Pro-akbota.local S=2968571781 ranks=7 MPI=Open MPI v5.0.11
+PIDs: r0=96748, r1=96749, r2=96750, r3=96751, r4=96752, r5=96753, r6=96754
+L = 1000 + (S % 313) = 1279, P = 7, L // P = 182, L % P = 5
+[bug 1 element loss]   counts=[182, 182, 182, 182, 182, 182, 182] sum=1274 vs L=1279: 5 elements never scattered/gathered, indices [1274, 1275, 1276, 1277, 1278]
+[bug 3 type/layout]    int64 bytes sent as MPI.DOUBLE: first ints [4, 3, 3] arrive as [2e-323, 1.5e-323, 1.5e-323] (silent reinterpretation)
+[fixed] counts=[183, 183, 183, 183, 183, 182, 182]
+        displs=[0, 183, 366, 549, 732, 915, 1097]  sum(counts)=1279 == L: True
+        zero-tolerance np.array_equal(out, serial)=True, mismatches=0, max|diff|=0.0e+00
+        PASS -np 7: all 1279 elements bit-identical
+[bug 2 buffer sizing]  counts fixed, local_buf still L//P=182 (mpirun rc=4):
+  rank 0: needs 183, buffer 182 -> MPI.Exception class 15: MPI_ERR_TRUNCATE: message truncated
+  rank 1: needs 183, buffer 182 -> HANG: still blocked in Scatterv after 3 s
+  rank 2: needs 183, buffer 182 -> HANG: still blocked in Scatterv after 3 s
+  rank 3: needs 183, buffer 182 -> HANG: still blocked in Scatterv after 3 s
+  rank 4: needs 183, buffer 182 -> HANG: still blocked in Scatterv after 3 s
+  rank 5: needs 182, buffer 182 -> HANG: still blocked in Scatterv after 3 s
+  rank 6: needs 182, buffer 182 -> HANG: still blocked in Scatterv after 3 s
+
+SUMMARY: zero-tolerance verification on -np (3, 5, 7): ALL PASS
+[exit code 0]
+
