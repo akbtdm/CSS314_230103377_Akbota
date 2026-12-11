@@ -1,0 +1,17 @@
+[task4] N1 = 8284 particles
+[task4] ipc_pool_map rep=1 p=1 W/W1=1.000 Tp=160.50s setup=0.047 par=160.44 red=0.008 alpha=0.00084 E=1.000 S_scaled=1.000 pE=1.000 sha=828add642f26 comm=0.021s
+[task4] shm_barrier rep=1 p=1 W/W1=1.000 Tp=162.51s setup=0.047 par=162.45 red=0.008 alpha=0.00034 E=1.000 S_scaled=1.000 pE=1.000 sha=828add642f26 comm=0.001s
+[task4] ipc_pool_map rep=1 p=2 W/W1=2.000 Tp=171.04s setup=0.058 par=170.97 red=0.009 alpha=0.00105 E=0.938 S_scaled=1.999 pE=1.877 sha=a84d742270f5 comm=0.019s
+[task4] shm_barrier rep=1 p=2 W/W1=2.000 Tp=174.45s setup=0.049 par=174.39 red=0.008 alpha=0.00033 E=0.932 S_scaled=2.000 pE=1.863 sha=a84d742270f5 comm=1.474s
+[task4] ipc_pool_map rep=1 p=4 W/W1=4.000 Tp=198.29s setup=0.062 par=198.21 red=0.013 alpha=0.00124 E=0.809 S_scaled=3.996 pE=3.238 sha=7171b0a0b6fa comm=0.036s
+[task4] shm_barrier rep=1 p=4 W/W1=4.000 Tp=197.56s setup=0.085 par=197.46 red=0.012 alpha=0.00049 E=0.823 S_scaled=3.999 pE=3.290 sha=7171b0a0b6fa comm=2.052s
+[task4] ipc_pool_map rep=1 p=8 W/W1=8.000 Tp=301.57s setup=0.117 par=301.41 red=0.045 alpha=0.00138 E=0.532 S_scaled=7.990 pE=4.258 sha=e691de94b01f comm=0.106s
+[task4] shm_barrier rep=1 p=8 W/W1=8.000 Tp=300.19s setup=0.190 par=299.98 red=0.022 alpha=0.00071 E=0.541 S_scaled=7.995 pE=4.331 sha=e691de94b01f comm=1.930s
+    ipc_pool_map p=1 Tp=  160.50s alpha=0.00084 E=1.000 S_scaled=1.000 pE=1.000 digests=1
+    ipc_pool_map p=2 Tp=  171.04s alpha=0.00105 E=0.938 S_scaled=1.999 pE=1.877 digests=1
+    ipc_pool_map p=4 Tp=  198.29s alpha=0.00124 E=0.809 S_scaled=3.996 pE=3.238 digests=1
+    ipc_pool_map p=8 Tp=  301.57s alpha=0.00138 E=0.532 S_scaled=7.990 pE=4.258 digests=1
+     shm_barrier p=1 Tp=  162.51s alpha=0.00034 E=1.000 S_scaled=1.000 pE=1.000 digests=1
+     shm_barrier p=2 Tp=  174.45s alpha=0.00033 E=0.932 S_scaled=2.000 pE=1.863 digests=1
+     shm_barrier p=4 Tp=  197.56s alpha=0.00049 E=0.823 S_scaled=3.999 pE=3.290 digests=1
+     shm_barrier p=8 Tp=  300.19s alpha=0.00071 E=0.541 S_scaled=7.995 pE=4.331 digests=1

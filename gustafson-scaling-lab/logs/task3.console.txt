@@ -1,0 +1,13 @@
+[task3] K1 = 70966423 candidates per worker
+[task3] merge_dedup_xcorr rep=1 p=1 W/W1=1.000 Tp=145.87s setup=0.046 par=145.42 red=0.403 alpha=0.00308 E=1.000 S_scaled=1.000 pE=1.000 sha=436501955669
+[task3] merge_dedup_xcorr rep=1 p=2 W/W1=2.000 Tp=194.79s setup=0.046 par=192.86 red=1.883 alpha=0.00990 E=0.749 S_scaled=1.990 pE=1.498 sha=11797cabcdb1
+[task3] merge_dedup_xcorr rep=1 p=4 W/W1=4.000 Tp=267.21s setup=0.131 par=264.33 red=2.752 alpha=0.01079 E=0.546 S_scaled=3.968 pE=2.184 sha=41cf6b1c26b8
+[task3] merge_dedup_xcorr rep=1 p=8 W/W1=8.000 Tp=370.60s setup=0.130 par=364.26 red=6.209 alpha=0.01711 E=0.394 S_scaled=7.880 pE=3.149 sha=a300766ac2e2
+[task3] merge_dedup_xcorr rep=2 p=1 W/W1=1.000 Tp=146.50s setup=0.085 par=146.03 red=0.386 alpha=0.00322 E=1.000 S_scaled=1.000 pE=1.000 sha=436501955669
+[task3] merge_dedup_xcorr rep=2 p=2 W/W1=2.000 Tp=148.39s setup=0.046 par=147.11 red=1.242 alpha=0.00868 E=0.987 S_scaled=1.991 pE=1.974 sha=11797cabcdb1
+[task3] merge_dedup_xcorr rep=2 p=4 W/W1=4.000 Tp=166.77s setup=0.056 par=163.84 red=2.868 alpha=0.01754 E=0.878 S_scaled=3.947 pE=3.514 sha=41cf6b1c26b8
+[task3] merge_dedup_xcorr rep=2 p=8 W/W1=8.000 Tp=240.68s setup=0.082 par=234.38 red=6.223 alpha=0.02620 E=0.609 S_scaled=7.817 pE=4.869 sha=a300766ac2e2
+  merge_dedup_xcorr p=1 Tp=  146.18s alpha=0.00315 E=1.000 S_scaled=1.000 pE=1.000 digests=1
+  merge_dedup_xcorr p=2 Tp=  171.59s alpha=0.00929 E=0.852 S_scaled=1.991 pE=1.704 digests=1
+  merge_dedup_xcorr p=4 Tp=  216.99s alpha=0.01416 E=0.674 S_scaled=3.958 pE=2.695 digests=1
+  merge_dedup_xcorr p=8 Tp=  305.64s alpha=0.02165 E=0.478 S_scaled=7.848 pE=3.826 digests=1

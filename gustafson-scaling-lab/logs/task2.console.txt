@@ -1,0 +1,13 @@
+[task2] M1 = 16760832 words = 127.9 MiB per worker
+[task2] strided_rmw rep=1 p=1 W/W1=1.000 Tp=145.78s setup=0.046 par=145.73 red=0.010 alpha=0.00038 E=1.000 S_scaled=1.000 pE=1.000 sha=5d67042f62d8
+[task2] strided_rmw rep=1 p=2 W/W1=2.000 Tp=169.85s setup=0.085 par=169.76 red=0.015 alpha=0.00059 E=0.858 S_scaled=1.999 pE=1.717 sha=8def4fc26d5a
+[task2] strided_rmw rep=1 p=4 W/W1=4.000 Tp=233.26s setup=0.072 par=233.17 red=0.019 alpha=0.00039 E=0.625 S_scaled=3.999 pE=2.500 sha=69824a81153a
+[task2] strided_rmw rep=1 p=8 W/W1=8.000 Tp=371.30s setup=0.102 par=371.17 red=0.034 alpha=0.00037 E=0.393 S_scaled=7.997 pE=3.141 sha=ce232409ecb4
+[task2] strided_rmw rep=2 p=1 W/W1=1.000 Tp=133.28s setup=0.100 par=133.17 red=0.011 alpha=0.00083 E=1.000 S_scaled=1.000 pE=1.000 sha=5d67042f62d8
+[task2] strided_rmw rep=2 p=2 W/W1=2.000 Tp=162.34s setup=0.056 par=162.27 red=0.015 alpha=0.00044 E=0.821 S_scaled=2.000 pE=1.642 sha=8def4fc26d5a
+[task2] strided_rmw rep=2 p=4 W/W1=4.000 Tp=234.67s setup=0.046 par=234.60 red=0.028 alpha=0.00031 E=0.568 S_scaled=3.999 pE=2.272 sha=69824a81153a
+[task2] strided_rmw rep=2 p=8 W/W1=8.000 Tp=399.08s setup=0.105 par=398.94 red=0.039 alpha=0.00036 E=0.334 S_scaled=7.997 pE=2.672 sha=ce232409ecb4
+     strided_rmw p=1 Tp=  139.53s alpha=0.00061 E=1.000 S_scaled=1.000 pE=1.000 digests=1
+     strided_rmw p=2 Tp=  166.10s alpha=0.00051 E=0.840 S_scaled=1.999 pE=1.680 digests=1
+     strided_rmw p=4 Tp=  233.97s alpha=0.00035 E=0.596 S_scaled=3.999 pE=2.385 digests=1
+     strided_rmw p=8 Tp=  385.19s alpha=0.00036 E=0.362 S_scaled=7.997 pE=2.898 digests=1
